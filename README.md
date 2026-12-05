@@ -148,10 +148,11 @@ const res = await fetch("http://localhost:3000/webhooks/stripe", {
 | **Discord** | `discord` | Ed25519 hex (`timestamp + body`) | `X-Signature-Ed25519` | Yes (300s) |
 | **Standard Webhooks** (Svix, Clerk, Resend, Supabase) | `standard-webhooks`, `svix` | HMAC-SHA256 base64 (`v1,...`, base64 `whsec_`) | `webhook-signature` | Yes (300s) |
 | **Linear** | `linear` | HMAC-SHA256 hex (raw body) | `Linear-Signature` | No |
+| **GitLab** | `gitlab` | Constant-time shared-secret comparison | `X-Gitlab-Token` | No |
 
 ### Missing your provider? Add it in 10 minutes!
 
-Want Shopify, Twilio, Paddle, MercadoPago, PayPal, Adyen, Resend, GitLab, Sentry, or your favorite SaaS supported?
+Want Shopify, Twilio, Paddle, MercadoPago, PayPal, Adyen, Resend, Sentry, or your favorite SaaS supported?
 
 ```bash
 npm run new-provider -- <provider-name>

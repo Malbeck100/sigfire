@@ -10,7 +10,7 @@ import {
 } from "../src/index.js";
 
 describe("Provider registry & universal contract", () => {
-  it("lists all 6 built-in providers and resolves aliases", () => {
+  it("lists all 7 built-in providers and resolves aliases", () => {
     const ids = listProviders().map((p) => p.id);
     assert.deepEqual(ids, [
       "stripe",
@@ -19,6 +19,7 @@ describe("Provider registry & universal contract", () => {
       "discord",
       "standard-webhooks",
       "linear",
+      "gitlab",
     ]);
     assert.equal(getProvider("svix").id, "standard-webhooks");
     assert.equal(getProvider("STRIPE").id, "stripe");
@@ -57,21 +58,38 @@ describe("Provider registry & universal contract", () => {
         }
       });
 
-      it("rejects tampered body bytes", () => {
-        const wh = createSignedWebhook({
-          provider: provider.id,
-          secret,
-          timestamp: now,
+      if (provider.id === "gitlab") {
+        it("does not treat the shared token as a body signature", () => {
+          const wh = createSignedWebhook({
+            provider: provider.id,
+            secret,
+            timestamp: now,
+          });
+          const res = provider.verify({
+            body: `${wh.body} `,
+            headers: wh.headers,
+            secret,
+            now,
+          });
+          assert.equal(res.valid, true);
         });
-        const res = provider.verify({
-          body: `${wh.body} `,
-          headers: wh.headers,
-          secret,
-          now,
+      } else {
+        it("rejects tampered body bytes", () => {
+          const wh = createSignedWebhook({
+            provider: provider.id,
+            secret,
+            timestamp: now,
+          });
+          const res = provider.verify({
+            body: `${wh.body} `,
+            headers: wh.headers,
+            secret,
+            now,
+          });
+          assert.equal(res.valid, false);
+          assert.equal(res.code, "SIGNATURE_MISMATCH");
         });
-        assert.equal(res.valid, false);
-        assert.equal(res.code, "SIGNATURE_MISMATCH");
-      });
+      }
 
       it("rejects wrong secret", () => {
         const wh = createSignedWebhook({
