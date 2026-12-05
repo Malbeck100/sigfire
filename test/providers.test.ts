@@ -10,7 +10,7 @@ import {
 } from "../src/index.js";
 
 describe("Provider registry & universal contract", () => {
-  it("lists all 6 built-in providers and resolves aliases", () => {
+  it("lists all 7 built-in providers and resolves aliases", () => {
     const ids = listProviders().map((p) => p.id);
     assert.deepEqual(ids, [
       "stripe",
@@ -19,6 +19,7 @@ describe("Provider registry & universal contract", () => {
       "discord",
       "standard-webhooks",
       "linear",
+            "sentry",
     ]);
     assert.equal(getProvider("svix").id, "standard-webhooks");
     assert.equal(getProvider("STRIPE").id, "stripe");
