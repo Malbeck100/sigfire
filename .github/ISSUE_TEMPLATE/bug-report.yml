@@ -1,0 +1,17 @@
+name: Bug Report
+description: Report a signing mismatch, false audit result, or CLI bug
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include the provider, command, expected behavior, and actual behavior (redact any real secrets!).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Node.js version & OS
+      placeholder: e.g. Node v22.17.0 on Linux / macOS / Windows

@@ -1,0 +1,26 @@
+name: New Webhook Provider
+description: Request or claim a new SaaS webhook provider integration
+title: "[Provider]: Add <Provider Name> webhook support"
+labels: ["good first issue", "provider"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name
+      placeholder: e.g. Shopify, Twilio, Paddle, MercadoPago
+    validations:
+      required: true
+  - type: input
+    id: docs
+    attributes:
+      label: Official webhook signature documentation URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Signature scheme & headers
+      description: Header names, algorithm (HMAC-SHA256 hex/base64, Ed25519, RSA, etc.), timestamp header if any, and realistic event names.
+    validations:
+      required: true

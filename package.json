@@ -1,0 +1,63 @@
+{
+  "name": "sigfire",
+  "version": "0.1.0",
+  "description": "Offline cryptographically signed webhook simulator, chaos security auditor, and signature verification debugger — zero runtime dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Malbeck100",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Malbeck100/sigfire.git"
+  },
+  "homepage": "https://github.com/Malbeck100/sigfire#readme",
+  "bugs": {
+    "url": "https://github.com/Malbeck100/sigfire/issues"
+  },
+  "keywords": [
+    "webhook",
+    "webhooks",
+    "hmac",
+    "ed25519",
+    "stripe",
+    "github",
+    "slack",
+    "discord",
+    "svix",
+    "standard-webhooks",
+    "linear",
+    "security",
+    "testing",
+    "cli",
+    "devtools"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "sigfire": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "npm run build && tsc -p tsconfig.test.json && node scripts/run-tests.mjs",
+    "new-provider": "node scripts/new-provider.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.8.0"
+  }
+}
