@@ -25,7 +25,7 @@ describe("CLI end-to-end", () => {
     const { stdout, code } = await runCli(["providers", "--json"]);
     assert.equal(code, 0);
     const parsed = JSON.parse(stdout) as Array<{ id: string }>;
-    assert.equal(parsed.length, 6);
+    assert.equal(parsed.length, 7);
     assert.ok(parsed.some((p) => p.id === "stripe"));
   });
 

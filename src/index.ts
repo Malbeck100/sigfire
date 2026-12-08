@@ -29,6 +29,7 @@ export {
 } from "./providers/index.js";
 export { discordProvider } from "./providers/discord.js";
 export { githubProvider } from "./providers/github.js";
+export { gitlabProvider } from "./providers/gitlab.js";
 export { linearProvider } from "./providers/linear.js";
 export { slackProvider } from "./providers/slack.js";
 export {
