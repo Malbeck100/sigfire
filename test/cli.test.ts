@@ -3,7 +3,7 @@ import { execFile } from "node:child_process";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { promisify } from "node:util";
-import { createSignedWebhook, startDemoServer } from "../src/index.js";
+import { BUILTIN_PROVIDERS, createSignedWebhook, startDemoServer } from "../src/index.js";
 
 const execFileAsync = promisify(execFile);
 const CLI_PATH = path.resolve(process.cwd(), "dist", "cli.js");
@@ -25,7 +25,7 @@ describe("CLI end-to-end", () => {
     const { stdout, code } = await runCli(["providers", "--json"]);
     assert.equal(code, 0);
     const parsed = JSON.parse(stdout) as Array<{ id: string }>;
-    assert.equal(parsed.length, 6);
+    assert.equal(parsed.length, BUILTIN_PROVIDERS.length);
     assert.ok(parsed.some((p) => p.id === "stripe"));
   });
 
