@@ -3,6 +3,7 @@ import { discordProvider } from "./discord.js";
 import { githubProvider } from "./github.js";
 import { gitlabProvider } from "./gitlab.js";
 import { linearProvider } from "./linear.js";
+import { sentryProvider } from "./sentry.js";
 import { slackProvider } from "./slack.js";
 import { standardWebhooksProvider } from "./standard-webhooks.js";
 import { stripeProvider } from "./stripe.js";
@@ -19,6 +20,7 @@ export const BUILTIN_PROVIDERS: readonly WebhookProvider[] = [
   standardWebhooksProvider,
   linearProvider,
   gitlabProvider,
+  sentryProvider,
 ];
 
 const registry = new Map<string, WebhookProvider>();
