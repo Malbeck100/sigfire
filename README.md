@@ -138,6 +138,24 @@ const res = await fetch("http://localhost:3000/webhooks/stripe", {
 
 ---
 
+## Use in CI (GitHub Actions)
+
+Gate pull requests automatically so a middleware refactor never silently breaks webhook signature or replay checks:
+
+```yaml
+- name: Audit webhook security
+  run: |
+    npm start &
+    npx wait-on http://127.0.0.1:3000/health
+    npx sigfire audit stripe \
+      --url http://127.0.0.1:3000/webhooks/stripe \
+      --secret "${{ vars.TEST_STRIPE_WEBHOOK_SECRET || 'whsec_test' }}"
+```
+
+`sigfire audit` exits with code `1` if tampered bodies, forged secrets, missing signature headers, or expired timestamps are accepted.
+
+---
+
 ## Supported Providers
 
 | Provider | ID / Aliases | Algorithm | Signature Header | Timestamp Replay Check |
