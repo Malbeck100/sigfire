@@ -1,6 +1,6 @@
 {
   "name": "sigfire",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Offline cryptographically signed webhook simulator, chaos security auditor, and signature verification debugger — zero runtime dependencies.",
   "type": "module",
   "license": "MIT",
