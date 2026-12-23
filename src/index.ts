@@ -32,6 +32,7 @@ export { githubProvider } from "./providers/github.js";
 export { gitlabProvider } from "./providers/gitlab.js";
 export { linearProvider } from "./providers/linear.js";
 export { sentryProvider } from "./providers/sentry.js";
+export { shopifyProvider } from "./providers/shopify.js";
 export { slackProvider } from "./providers/slack.js";
 export {
   decodeStandardWebhookSecret,

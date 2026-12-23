@@ -19,6 +19,7 @@ describe("Provider registry & universal contract", () => {
     assert.ok(ids.includes("stripe"));
     assert.ok(ids.includes("gitlab"));
     assert.ok(ids.includes("sentry"));
+    assert.ok(ids.includes("shopify"));
     assert.equal(getProvider("svix").id, "standard-webhooks");
     assert.equal(getProvider("STRIPE").id, "stripe");
     assert.throws(() => getProvider("nonexistent"), /Unknown webhook provider/);

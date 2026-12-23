@@ -168,10 +168,11 @@ Gate pull requests automatically so a middleware refactor never silently breaks 
 | **Linear** | `linear` | HMAC-SHA256 hex (raw body) | `Linear-Signature` | No |
 | **GitLab** | `gitlab` | Constant-time shared-secret comparison | `X-Gitlab-Token` | No |
 | **Sentry** | `sentry` | HMAC-SHA256 hex (raw body) | `Sentry-Hook-Signature` | No |
+| **Shopify** | `shopify` | HMAC-SHA256 base64 (raw body) | `X-Shopify-Hmac-Sha256` | No |
 
 ### Missing your provider? Add it in 10 minutes!
 
-Want Shopify, Twilio, Paddle, MercadoPago, PayPal, Adyen, Resend, or your favorite SaaS supported?
+Want Twilio, Paddle, MercadoPago, PayPal, Adyen, Resend, or your favorite SaaS supported?
 
 ```bash
 npm run new-provider -- <provider-name>
